@@ -1,14 +1,14 @@
-/* sistema_redundante.c
+/* enhanced_system.c
  * Tres canais QEMU (Q1/Q2/Q3), votacao local dos sensores,
  * IMT em software, resultados TCP reais e maioria final com prioridade.
  *
- * Evolucao do sistema_redundante_tmr.c: conexoes persistentes,
+ * Evolucao do enhanced_system_tmr.c: conexoes persistentes,
  * rodadas identificadas e medicao apos aquecimento operacional.
- * NAO modifica sistema_simples.c. NAO sincroniza os clocks das VMs.
+ * NAO modifica original_system.c. NAO sincroniza os clocks das VMs.
  *
  * Compilar: gcc -O0 -std=c11 -Wall -Wextra -Werror \
- *              sistema_redundante.c -o sistema_redundante
- * Executar: ./sistema_redundante 1   (ou 2 ou 3)
+ *              enhanced_system.c -o enhanced_system
+ * Executar: ./enhanced_system 1   (ou 2 ou 3)
  */
 #define _POSIX_C_SOURCE 200809L
 #include <arpa/inet.h>
