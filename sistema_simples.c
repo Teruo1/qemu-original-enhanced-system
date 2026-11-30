@@ -1,11 +1,11 @@
-/* sistema_simples.c
- * Instrumentacao da configuracao SIMPLES para comparacao
- * com o programa sistema_redundante.c.
+/* original_system.c
+ * Instrumentacao da configuracao ORIGINAL para comparacao
+ * com o programa enhanced_system.c.
  * Tres sensores, votacao local, processamento convencional
  * (sem IMT), MAX_STEPS=100000 e saida local.
  * Sem comunicacao TCP ou votacao inter-MCUs.
  * Compilar: gcc -O0 -std=c11 -Wall -Wextra -Werror sistema_simples.c -o sistema_simples
- * Executar: time ./sistema_simples
+ * Executar: time ./original_system
  */
 
 #define _POSIX_C_SOURCE 200809L
@@ -36,7 +36,7 @@ static double elapsed(struct timespec a, struct timespec b) {
     return (double)(b.tv_sec - a.tv_sec) + (double)(b.tv_nsec - a.tv_nsec) / 1e9;
 }
 
-/* Reproducao literal da logica do programa simples de referencia. */
+/* Reproducao literal da logica do programa original de referencia. */
 static long sensor(int id) {
     if (id == 1) return 100;
     if (id == 2) return 100;
@@ -102,7 +102,7 @@ int main(void) {
     (void)sigaction(SIGTERM, &action, NULL);
     setvbuf(stdout, NULL, _IOLBF, 0);
 
-    const char *filename = "simples_medicoes.csv";
+    const char *filename = "original_medicoes.csv";
     FILE *csv = fopen(filename, "w");
     if (!csv) { perror("fopen CSV"); return 1; }
     fprintf(csv, "rodada,fase,s1,s2,s3,votado,resultado_local,tempo_cpu_s,processamento_real_s,decisao_real_s\n");
@@ -167,7 +167,7 @@ int main(void) {
     }
     if (interrupted) { fprintf(stderr, "Interrompido; CSV parcial preservado.\n"); goto cleanup; }
 
-    printf("SISTEMA=SIMPLES VMS=1 CONEXOES_TCP=0\n");
+    printf("ORIGINAL=SYSTEM VMS=1 CONEXOES_TCP=0\n");
     printf("AQUECIMENTO=%d MEDICOES=%d\n", warmups, measured);
     printf("S1=100 S2=100 S3=100 VOTADO=%ld\n", last_voted);
     printf("RESULTADO_LOCAL=%ld SAIDA_ATUADOR=%ld\n", last_result, last_result);
@@ -179,7 +179,7 @@ int main(void) {
     print_stats("CPU_RODADA", samples_cpu, measured);
     print_stats("TEMPO_DECISAO_REAL", samples_wall, measured);
     print_stats("TEMPO_PROCESSAMENTO_REAL", samples_proc, measured);
-    printf("NOTA: sistema simples sem comunicacao entre MCUs; CPU nao equivale a tempo decorrido.\n");
+    printf("NOTA: original system sem comunicacao entre MCUs; CPU nao equivale a tempo decorrido.\n");
     status = 0;
 cleanup:
     fclose(csv);
